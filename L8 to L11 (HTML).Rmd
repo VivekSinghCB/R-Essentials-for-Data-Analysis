@@ -1,0 +1,227 @@
+---
+title: "L8 to L11 HTML"
+author: "SoloSoul"
+date: "`r Sys.Date()`"
+output:
+ html_document:
+   toc: true
+   toc_float: true
+   theme: sandstone
+   highlights: tango
+   code_folding: hide
+---
+
+R markdown is used for reproducible research.
+Here we can type a long passage without using '#' for comment.
+First exapmle, we will use the "ToothGrowth" dataset.
+i.e. animals(literal) were given vit C and see it's effect on their tooth growth.
+
+To run R code in markdown, we have to denote the section that is considerto be R code. We call these "code chunk". It comes in block by using ```{r} followed by code and then closes by ``` and o/p is done by clicking on the play button on right side of the chunk.
+
+See below !!!!
+
+```{r}
+Toothdata <- ToothGrowth
+head(Toothdata)
+```
+to see the relations(coefficient, rank, residuals etc.) in the environment and other results
+
+```{r}
+
+fit <- lm(len ~ dose, data = Toothdata)
+b <- fit$coefficients
+plot(len ~ dose, data= Toothdata)
+abline(lm(len ~ dose, data = Toothdata))
+
+```
+e.g.[1:2] 
+i.e. 1 is intercept and 2 is slope.
+The slope of the regression line is`r b[2]`
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# SECTION HEADERS
+By using "#"  We can put section and subsection, similar to nu. or bullets in words.
+
+#  First level header
+##  Second level header
+###  Third level header..............and so on
+(There must be space after #)
+
+# BULLET POINTS
+ - one item
+ - second item
+   - sub second
+   - sub second
+     - sub-sub second
+1. First Item
+2. Second Item
+3. Third Item
+   - subitem
+   - subitem
+   - subitem
+   
+   
+## BLOCKS QUOTES
+We can do this by using '>'
+
+> "Tit for tat"
+>
+>--- Abhishek
+
+## HYPERLINK
+
+This is useful in HTML files which redirect user to material of interest. e.g. R Markdown homepage. So, in [] write the page name and in (paste the link).
+
+[RMarkdown] (https://rmarkdown.rstudio.com/)
+
+## FORMULAS
+
+To put nice formatted formula using two $ sign in opening and closing both ends.
+e.g. Hard-Weinberg formula
+
+$$p^2 + 2pq + q^2= 1$$
+
+
+For complex formula as well !!!!!
+$$\Theta = \begin{pmatrix}\alpha & \beta\\
+\gamma & \delta
+\end{pmatrix}$$
+
+
+
+
+
+
+
+
+
+
+# CODE CHUNKS {.tabset}
+
+## CODE CHUNK OPTIONS
+Our markdown file on how knitr interprets the code chunk. There are following options-
+
+#Eval (T or F): whether or not to execute a particular the code chunk.
+
+e.g. 
+```{r, eval = F }
+print ("Hello World")
+```
+i.e. it will give code chunk but it's o/p will not get printed in HTML page.
+
+
+
+#Echo (T or F): whether or not to show the code for the chunk, but result will still print.
+e.g.
+```{r, echo = F }
+print ("Hello World")
+```
+i.e. it will give o/p but it's code chunk will not get printed in HTML page.
+
+#Both together
+{r, eval=F, echo=F} then neither o/p nor code chunk will be shown in the HTML page.
+e.g.
+```{r, echo = F, eval = F }
+print ("Hello World")
+```
+
+fig.width or fig.height: the (graphical device)size of the R plots in inches. The fig. are first written to the knitr document then to files that are saved seperately.
+
+out.width or out.height: the o/p size of the plot in the R document
+
+fig.cap: the words for the figure caption in HTML file
+e.g. for fig.cap
+
+```{r}
+Toothdata <- ToothGrowth
+head(Toothdata)
+```
+
+```{r, fig.cap = "Figure 1- Animal tooth growth"}
+fit <- lm(len ~ dose, data = Toothdata)
+b <- fit$coefficients
+plot(len ~ dose, data= Toothdata)
+abline(lm(len ~ dose, data = Toothdata))
+
+```
+
+## TABLE OF CONTENTS
+table of contents can be added to our HTML document by altering the 'YAML' code(weired code chunk at the top of this document) i.e.
+#title: "HTML Pt-3"
+author: "SoloSoul"
+date: "`r Sys.Date()`"
+output:
+html_document:
+   toc: true
+   toc_float: true
+   
+See the changes made at the top to make table of content of our whole above HTML document, toc- normal and toc_float- content in floating style. 
+
+## TABS
+We can also add tab to our HTML page for this we specify each section that we want to become a tab by placing code i.e. {.tabset} and after this line every subsequent header will be a new tab.
+i.e. Code chunks {.tabset}
+See code above code chunk options
+
+## THEMES
+That changes the highlights color and hyperlink color of our HTML o/p. We can change our theme in the YAML to one of the following:
+-cerulean
+-journal
+-flatly
+-readable
+-spacelab
+-united
+-cosmo
+-lumen
+-paper
+-sandstone
+-simplex
+-yeti
+-null
+
+We can also change the color by specifying highlights:
+default
+tango
+payments
+kate
+zenburn
+monochrome
+headdock
+e.g. 
+#title: "HTML Pt-3"
+author: "SoloSoul"
+date: "`r Sys.Date()`"
+output:
+html_document:
+   toc: true
+   toc_float: true
+   theme: sandstone
+   highlights: tango
+   
+## Code folding
+To allow the reader to to toggle b/w displaying the code and hiding the code. This is done with placing code 'code_folding: hide' in the top of our document.
+
+#title: "HTML Pt-3"
+author: "SoloSoul"
+date: "`r Sys.Date()`"
+output:
+html_document:
+   toc: true
+   toc_float: true
+   theme: sandstone
+   highlights: tango
+   code_folding: hide
